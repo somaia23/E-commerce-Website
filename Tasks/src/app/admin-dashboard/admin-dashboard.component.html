@@ -1,0 +1,242 @@
+<h2 class="my-5 text-center bg-secondary-subtle fw-bold display-6">
+  Admin Dashboard
+</h2>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <div>
+        <form
+          class="w-75 mx-auto mt-5 form-group"
+          [formGroup]="myForm"
+          (ngSubmit)="onSubmit(myForm)"
+        >
+          <h2 class="alert alert-success" *ngIf="successMsg">
+            {{ successMsg }}
+          </h2>
+
+          <div class="mb-3">
+            <label for="nameP" class="form-label">Product Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="nameP"
+              name="name"
+              formControlName="name"
+            />
+            <p
+              class="text-danger"
+              *ngIf="getName.errors?.['required'] && getName.touched"
+            >
+              *name is required*
+            </p>
+
+            <p
+              class="text-danger"
+              *ngIf="
+    getName.errors?.['minlength'] &&
+    getName.touched
+  "
+            >
+              *name must be at least
+              {{ getName.errors?.['minlength']?.requiredLength }}
+              characters*
+            </p>
+          </div>
+
+          <div class="mb-3">
+            <label for="descriptionP" class="form-label"
+              >Product Description</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="descP"
+              name="description"
+              formControlName="description"
+            />
+
+            <p
+              class="text-danger"
+              *ngIf="getDescription.errors?.['required'] && getDescription.touched"
+            >
+              *description is required*
+            </p>
+
+            <p
+              class="text-danger"
+              *ngIf="
+    getDescription.errors?.['minlength'] &&
+    getDescription.touched
+  "
+            >
+              *description must be at least
+              {{ getDescription.errors?.['minlength']?.requiredLength }}
+              characters*
+            </p>
+          </div>
+
+          <div class="mb-3">
+            <label for="priceP" class="form-label">Product Price</label>
+            <input
+              type="number"
+              class="form-control"
+              id="priceP"
+              name="price"
+              formControlName="price"
+            />
+
+            <p
+              class="text-danger"
+              *ngIf="getPrice.errors?.['required'] && getPrice.touched"
+            >
+              *price is required*
+            </p>
+
+            <p
+              class="text-danger"
+              *ngIf="getPrice.errors?.['min'] && getPrice.touched"
+            >
+              *price must be greater than {{getPrice.errors?.['min'].min}}*
+            </p>
+          </div>
+
+          <div class="mb-3">
+            <label for="categoryP" class="form-label">Product Category</label>
+            <input
+              type="text"
+              class="form-control"
+              id="categoryP"
+              name="category"
+              formControlName="category"
+            />
+
+            <p
+              class="text-danger"
+              *ngIf="getCategory.errors?.['required'] && getCategory.touched"
+            >
+              *category is required*
+            </p>
+
+            <p
+              class="text-danger"
+              *ngIf="
+    getCategory.errors?.['minlength'] &&
+    getCategory.touched
+  "
+            >
+              *category must be at least
+              {{ getCategory.errors?.['minlength']?.requiredLength }}
+              characters*
+            </p>
+          </div>
+
+          <div class="mb-3">
+            <label for="quantityP" class="form-label">Product Quantity</label>
+            <input
+              type="number"
+              class="form-control"
+              id="quantityP"
+              name="quantity"
+              formControlName="quantity"
+            />
+
+            <p
+              class="text-danger"
+              *ngIf="getQuantity.errors?.['required'] && getQuantity.touched"
+            >
+              *quantity is required*
+            </p>
+
+            <p
+              class="text-danger"
+              *ngIf="
+    getQuantity.errors?.['min'] &&
+    getQuantity.touched
+  "
+            >
+              *quantity cannot be negative*
+            </p>
+          </div>
+
+          <div class="mb-3">
+            <label for="imageP" class="form-label">Image URL</label>
+            <input
+              type="text"
+              class="form-control"
+              id="imageP"
+              name="image"
+              formControlName="image"
+            />
+
+            <p
+              class="text-danger"
+              *ngIf="getImage.errors?.['required'] && getImage.touched"
+            >
+              *image URL is required*
+            </p>
+
+            <p
+              class="text-danger"
+              *ngIf="getImage.errors?.['pattern'] && getImage.touched"
+            >
+              *please enter a valid image URL (must start with http:// or
+              https://)*
+            </p>
+          </div>
+
+          <button
+            class="btn btn-success d-block mx-auto mb-5 px-5 fs-5"
+            type="submit"
+          >
+            {{ isEditMode ? "Update Product" : "Add Product" }}
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="col-12">
+      <div>
+        <table class="table table-bordered table-hover text-center">
+          <thead>
+            <tr class="table-dark">
+              <th>ID</th>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Category</th>
+              <th>Quantity</th>
+              <th>Image URL</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of products">
+              <td>{{ product.id }}</td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.description }}</td>
+              <td>{{ product.price }}</td>
+              <td>{{ product.category }}</td>
+              <td>{{ product.quantity }}</td>
+              <td>{{ product.image }}</td>
+              <td>
+                <button
+                  class="btn btn-sm btn-warning me-3"
+                  (click)="editProduct(product.id)"
+                >
+                  Edit
+                </button>
+
+                <button
+                  class="btn btn-sm btn-danger"
+                  (click)="deleteBtnProduct(product.id)"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
