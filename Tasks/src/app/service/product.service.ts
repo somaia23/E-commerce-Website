@@ -7,7 +7,7 @@ import { Injectable } from '@angular/core';
 export class ProductService {
   apiUrl: string = '';
   constructor(public http: HttpClient) {
-    this.apiUrl = 'http://localhost:3000/products';
+    this.apiUrl = 'https://iti-ecomm-server.fly.dev/products';
   }
 
   createProduct(product: any) {

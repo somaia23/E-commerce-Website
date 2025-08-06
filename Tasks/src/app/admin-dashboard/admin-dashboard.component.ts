@@ -23,7 +23,7 @@ export class AdminDashboardComponent implements OnInit {
   successMsg: string = '';
 
   myForm = new FormGroup({
-    name: new FormControl('', [Validators.required, Validators.minLength(3)]),
+    title: new FormControl('', [Validators.required, Validators.minLength(3)]),
     description: new FormControl('', [
       Validators.required,
       Validators.minLength(5),
@@ -33,8 +33,8 @@ export class AdminDashboardComponent implements OnInit {
       Validators.required,
       Validators.minLength(3),
     ]),
-    quantity: new FormControl('', [Validators.required, Validators.min(0)]),
-    image: new FormControl('', [
+    stock: new FormControl('', [Validators.required, Validators.min(0)]),
+    images: new FormControl('', [
       Validators.required,
       Validators.pattern(/^https?:\/\/.+/),
     ]),
@@ -86,6 +86,8 @@ export class AdminDashboardComponent implements OnInit {
   onSubmit(form: FormGroup): void {
     if (form.valid) {
       const formData = form.value;
+      console.log("formData", formData);
+      
 
       if (this.productId) {
         this.service.updateProduct(formData, this.productId).subscribe({
@@ -132,7 +134,7 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   get getName() {
-    return this.myForm.get('name')!;
+    return this.myForm.get('title')!;
   }
 
   get getDescription() {
@@ -148,11 +150,11 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   get getQuantity() {
-    return this.myForm.get('quantity')!;
+    return this.myForm.get('stock')!;
   }
 
   get getImage() {
-    return this.myForm.get('image')!;
+    return this.myForm.get('images')!;
   }
 
   get isEditMode(): boolean {
