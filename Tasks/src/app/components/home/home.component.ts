@@ -16,7 +16,7 @@ import { RouterModule } from '@angular/router';
 })
 export class HomeComponent {
   constructor(private router: Router) {}
-   onShopNow() {
+  onShopNow() {
     this['router'].navigate(['/product']);
     }
 }
