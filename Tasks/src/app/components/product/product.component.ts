@@ -5,7 +5,7 @@ import { CartService } from '../../service/cart.service';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { RouterModule, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-product',
@@ -22,7 +22,8 @@ export class ProductComponent implements OnInit {
   constructor(
     private searchService: SearchService, 
     private productService: ProductService,
-    private cartService: CartService
+    private cartService: CartService,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit() {
@@ -33,7 +34,18 @@ export class ProductComponent implements OnInit {
       this.products.forEach(product => {
         this.quantities[product.id] = 1;
       });
+
+      // Check for category query parameter AFTER products are loaded
+      this.route.queryParams.subscribe(params => {
+        if (params['category']) {
+          const category = params['category'];
+          // Set the search term to the category
+          this.searchService.setSearchTerm(category);
+        }
+      });
     });
+
+    // Subscribe to search term changes
     this.searchService.searchTerm$.subscribe((term: string) => {
       this.filterProducts(term);
     });

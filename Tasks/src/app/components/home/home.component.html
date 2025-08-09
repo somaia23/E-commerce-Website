@@ -25,19 +25,19 @@
             <div class="row">
               <div class="col-4">
                 <div class="stat-item">
-                  <h3 class="stat-number">200+</h3>
+                  <h3 class="stat-number">{{ stats.brands }}+</h3>
                   <p class="stat-label">International Brands</p>
                 </div>
               </div>
               <div class="col-4">
                 <div class="stat-item">
-                  <h3 class="stat-number">2,000+</h3>
+                  <h3 class="stat-number">{{ stats.products }}+</h3>
                   <p class="stat-label">High-Quality Products</p>
                 </div>
               </div>
               <div class="col-4">
                 <div class="stat-item">
-                  <h3 class="stat-number">30,000+</h3>
+                  <h3 class="stat-number">{{ stats.customers }}+</h3>
                   <p class="stat-label">Happy Customers</p>
                 </div>
               </div>
@@ -75,127 +75,58 @@
 
     <!-- Products Grid -->
     <div class="row g-4">
-      <!-- Product 1: T-shirt With Tape Details -->
-      <div class="col-lg-3 col-md-6 col-sm-6">
-        <div class="product-card">
-          <div class="product-image">
-            <img
-              src="/assets/images/product1.png"
-              alt="T-shirt With Tape Details"
-              class="img-fluid"
-            />
-          </div>
-          <div class="product-info mt-3">
-            <h5 class="product-name">T-shirt With Tape Details</h5>
-            <div class="rating mb-2">
-              <span class="stars">
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star-half-alt text-warning"></i>
-              </span>
-              <span class="rating-text ms-1">4.5/5</span>
-            </div>
-            <div class="price">
-              <span class="current-price fw-bold">$120</span>
-            </div>
-          </div>
+      <!-- Loading State -->
+      <div *ngIf="loading" class="col-12 text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
         </div>
+        <p class="mt-3 text-muted">Loading products...</p>
       </div>
 
-      <!-- Product 2: Skinny Fit Jeans -->
-      <div class="col-lg-3 col-md-6 col-sm-6">
-        <div class="product-card">
+      <!-- Dynamic Products -->
+      <div
+        *ngFor="let product of newArrivals"
+        class="col-lg-3 col-md-6 col-sm-6"
+      >
+        <div class="product-card" (click)="onProductClick(product.id)">
           <div class="product-image">
             <img
-              src="/assets/images/product2.png"
-              alt="Skinny Fit Jeans"
+              [src]="product.thumbnail"
+              [alt]="product.title"
               class="img-fluid"
             />
           </div>
           <div class="product-info mt-3">
-            <h5 class="product-name">Skinny Fit Jeans</h5>
+            <h5 class="product-name">{{ product.title }}</h5>
             <div class="rating mb-2">
               <span class="stars">
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star-half-alt text-warning"></i>
+                <i
+                  class="fas fa-star text-warning"
+                  *ngFor="let star of [1, 2, 3, 4, 5]; let i = index"
+                  [class.text-muted]="i >= product.rating"
+                ></i>
               </span>
-              <span class="rating-text ms-1">4.5/5</span>
+              <span class="rating-text ms-1">{{ product.rating }}/5</span>
             </div>
             <div class="price">
-              <span class="current-price fw-bold">$240</span>
+              <span class="current-price fw-bold">${{ product.price }}</span>
               <span
                 class="original-price text-muted text-decoration-line-through ms-2"
-                >$260</span
+                *ngIf="product.discountPercentage > 0"
               >
-              <span class="discount-badge">-20%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Product 3: Checkered Shirt -->
-      <div class="col-lg-3 col-md-6 col-sm-6">
-        <div class="product-card">
-          <div class="product-image">
-            <img
-              src="/assets/images/product3.png"
-              alt="Checkered Shirt"
-              class="img-fluid"
-            />
-          </div>
-          <div class="product-info mt-3">
-            <h5 class="product-name">Checkered Shirt</h5>
-            <div class="rating mb-2">
-              <span class="stars">
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star-half-alt text-warning"></i>
+                ${{
+                  (
+                    product.price /
+                    (1 - product.discountPercentage / 100)
+                  ).toFixed(2)
+                }}
               </span>
-              <span class="rating-text ms-1">4.5/5</span>
-            </div>
-            <div class="price">
-              <span class="current-price fw-bold">$180</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Product 4: Sleeve Striped T-shirt -->
-      <div class="col-lg-3 col-md-6 col-sm-6">
-        <div class="product-card">
-          <div class="product-image">
-            <img
-              src="/assets/images/product4.png"
-              alt="Sleeve Striped T-shirt"
-              class="img-fluid"
-            />
-          </div>
-          <div class="product-info mt-3">
-            <h5 class="product-name">Sleeve Striped T-shirt</h5>
-            <div class="rating mb-2">
-              <span class="stars">
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star-half-alt text-warning"></i>
-              </span>
-              <span class="rating-text ms-1">4.5/5</span>
-            </div>
-            <div class="price">
-              <span class="current-price fw-bold">$240</span>
               <span
-                class="original-price text-muted text-decoration-line-through ms-2"
-                >$160</span
+                class="discount-badge"
+                *ngIf="product.discountPercentage > 0"
               >
-              <span class="discount-badge">-30%</span>
+                -{{ product.discountPercentage }}%
+              </span>
             </div>
           </div>
         </div>
@@ -226,122 +157,58 @@
 
     <!-- Products Grid -->
     <div class="row g-4">
-      <!-- Product 5: Vertical Striped  Shirt -->
-      <div class="col-lg-3 col-md-6 col-sm-6">
-        <div class="product-card">
+      <!-- Loading State -->
+      <div *ngIf="loading" class="col-12 text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3 text-muted">Loading top selling products...</p>
+      </div>
+
+      <!-- Dynamic Top Selling Products -->
+      <div
+        *ngFor="let product of topSelling"
+        class="col-lg-3 col-md-6 col-sm-6"
+      >
+        <div class="product-card" (click)="onProductClick(product.id)">
           <div class="product-image">
             <img
-              src="/assets/images/product5.png"
-              alt="T-shirt With Tape Details"
+              [src]="product.thumbnail"
+              [alt]="product.title"
               class="img-fluid"
             />
           </div>
           <div class="product-info mt-3">
-            <h5 class="product-name">Vertical Striped Shirt</h5>
+            <h5 class="product-name">{{ product.title }}</h5>
             <div class="rating mb-2">
               <span class="stars">
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star-half-alt text-warning"></i>
+                <i
+                  class="fas fa-star text-warning"
+                  *ngFor="let star of [1, 2, 3, 4, 5]; let i = index"
+                  [class.text-muted]="i >= product.rating"
+                ></i>
               </span>
-              <span class="rating-text ms-1">5.0/5</span>
+              <span class="rating-text ms-1">{{ product.rating }}/5</span>
             </div>
             <div class="price">
-              <span class="current-price fw-bold">$186</span>
+              <span class="current-price fw-bold">${{ product.price }}</span>
               <span
                 class="original-price text-muted text-decoration-line-through ms-2"
-                >$232</span
+                *ngIf="product.discountPercentage > 0"
               >
-              <span class="discount-badge">-20%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Product 6:  Courage Graphic T-Shirt -->
-      <div class="col-lg-3 col-md-6 col-sm-6">
-        <div class="product-card">
-          <div class="product-image">
-            <img
-              src="/assets/images/product6.png"
-              alt="Skinny Fit Jeans"
-              class="img-fluid"
-            />
-          </div>
-          <div class="product-info mt-3">
-            <h5 class="product-name">Courage Graphic T-Shirt</h5>
-            <div class="rating mb-2">
-              <span class="stars">
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star-half-alt text-warning"></i>
+                ${{
+                  (
+                    product.price /
+                    (1 - product.discountPercentage / 100)
+                  ).toFixed(2)
+                }}
               </span>
-              <span class="rating-text ms-1">4.0/5</span>
-            </div>
-            <div class="price">
-              <span class="current-price fw-bold">$145</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Product 7: Checkered Shirt -->
-      <div class="col-lg-3 col-md-6 col-sm-6">
-        <div class="product-card">
-          <div class="product-image">
-            <img
-              src="/assets/images/product7.png"
-              alt="Checkered Shirt"
-              class="img-fluid"
-            />
-          </div>
-          <div class="product-info mt-3">
-            <h5 class="product-name">Loosen Fit Bermuda Shorts</h5>
-            <div class="rating mb-2">
-              <span class="stars">
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star-half-alt text-warning"></i>
+              <span
+                class="discount-badge"
+                *ngIf="product.discountPercentage > 0"
+              >
+                -{{ product.discountPercentage }}%
               </span>
-              <span class="rating-text ms-1">3.0/5</span>
-            </div>
-            <div class="price">
-              <span class="current-price fw-bold">$80</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Product 8: Faded Skinny Jeans -->
-      <div class="col-lg-3 col-md-6 col-sm-6">
-        <div class="product-card">
-          <div class="product-image">
-            <img
-              src="/assets/images/product8.png"
-              alt="Sleeve Striped T-shirt"
-              class="img-fluid"
-            />
-          </div>
-          <div class="product-info mt-3">
-            <h5 class="product-name">Faded Skinny Jeans</h5>
-            <div class="rating mb-2">
-              <span class="stars">
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star text-warning"></i>
-                <i class="fas fa-star-half-alt text-warning"></i>
-              </span>
-              <span class="rating-text ms-1">4.5/5</span>
-            </div>
-            <div class="price">
-              <span class="current-price fw-bold">$210</span>
             </div>
           </div>
         </div>
@@ -364,28 +231,15 @@
 <section class="browse-section" id="browse-style">
   <h2>BROWSE BY DRESS STYLE</h2>
   <div class="browse-grid">
-    <div class="browse-card">
-      <a href="/product">
-        <img src="/assets/images/casual.webp" alt="Casual" />
-        <span>Casual</span>
-      </a>
-    </div>
-    <div class="browse-card">
-      <a href="/product">
-        <img src="/assets/images/formal.webp" alt="Formal" />
-        <span>Formal</span>
-      </a>
-    </div>
-    <div class="browse-card">
-      <a href="/product">
-        <img src="/assets/images/party.webp" alt="Party" />
-        <span>Party</span>
-      </a>
-    </div>
-    <div class="browse-card">
-      <a href="/product">
-        <img src="/assets/images/gym.jpg" alt="Gym" />
-        <span>Gym</span>
+    <div
+      class="browse-card"
+      *ngFor="let category of categories"
+      (click)="onCategoryClick(category.name)"
+    >
+      <a href="javascript:void(0)">
+        <img [src]="category.image" [alt]="category.name" />
+        <span>{{ category.name }}</span>
+        <small class="category-count">{{ category.count }} products</small>
       </a>
     </div>
   </div>
