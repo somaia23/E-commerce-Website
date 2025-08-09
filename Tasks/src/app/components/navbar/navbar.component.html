@@ -1,6 +1,15 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid">
-    <a class="navbar-brand" [routerLink]="['/home']">Navbar</a>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+/>
+<nav class="navbar navbar-expand-lg bg-white border-bottom">
+  <div class="container-fluid px-4">
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold fs-2 text-dark" [routerLink]="['/home']"
+      >SHOP.CO</a
+    >
+
+    <!-- Mobile toggle button -->
     <button
       class="navbar-toggler"
       type="button"
@@ -12,47 +21,92 @@
     >
       <span class="navbar-toggler-icon"></span>
     </button>
+
+    <!-- Navbar content -->
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
+      <!-- Navigation links -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-4">
+        <li class="nav-item dropdown">
           <a
-            class="nav-link active"
-            aria-current="page"
-            [routerLink]="['/home']"
-            [routerLinkActive]="['bg-danger']"
-            >Home</a
+            class="nav-link dropdown-toggle text-dark fw-medium"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
           >
+            Shop
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Men</a></li>
+            <li><a class="dropdown-item" href="#">Women</a></li>
+            <li><a class="dropdown-item" href="#">Kids</a></li>
+          </ul>
         </li>
 
         <li class="nav-item">
           <a
-            class="nav-link"
-            [routerLink]="['/product']"
-            [routerLinkActive]="['bg-danger']"
-            >Products</a
+            class="nav-link text-dark fw-medium"
+            [routerLink]="['/Product']"
+            [routerLinkActive]="['active']"
           >
+            Products
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-medium" href="#new-arrivals">
+            New Arrivals
+          </a>
         </li>
 
+        <li class="nav-item">
+          <a class="nav-link text-dark fw-medium" href="#"> Brands </a>
+        </li>
+
+        <!-- Admin link (conditional) -->
         <li *ngIf="isAdmin" class="nav-item">
           <a
-            class="nav-link"
+            class="nav-link text-dark fw-medium"
             [routerLink]="['/admin']"
-            [routerLinkActive]="['bg-danger']"
-            >Admin</a
+            [routerLinkActive]="['active']"
           >
+            Admin
+          </a>
         </li>
       </ul>
-      <form class="d-flex" role="search">
-        <input
-          class="form-control me-2"
-          type="search"
-          placeholder="Search by name or category"
-          aria-label="Search"
-          [(ngModel)]="searchTerm"
-          name="searchTerm"
-          (input)="onSearchChange()"
-        />
-      </form>
+
+      <!-- Search bar and icons -->
+      <div class="d-flex align-items-center">
+        <!-- Search form -->
+        <form class="d-flex me-3" role="search">
+          <div class="input-group" style="width: 300px">
+            <span class="input-group-text bg-light border-end-0">
+              <i class="fas fa-search text-muted"></i>
+            </span>
+            <input
+              class="form-control border-start-0 bg-light"
+              type="search"
+              placeholder="Search for products..."
+              aria-label="Search"
+              [(ngModel)]="searchTerm"
+              name="searchTerm"
+              (input)="onSearchChange()"
+            />
+          </div>
+        </form>
+
+        <!-- Action icons -->
+        <div class="d-flex align-items-center">
+          <!-- Shopping cart -->
+          <a href="#" class="text-dark me-3">
+            <i class="fas fa-shopping-cart fs-5"></i>
+          </a>
+
+          <!-- User account -->
+          <a href="#" class="text-dark">
+            <i class="fas fa-user fs-5"></i>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </nav>

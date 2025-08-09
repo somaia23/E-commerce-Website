@@ -1,1 +1,461 @@
-<p>home works!</p>
+<section class="hero-section">
+  <div class="container-fluid">
+    <div class="row min-vh-100 align-items-center">
+      <div class="col-lg-6 col-md-12 hero-content">
+        <div class="content-wrapper">
+          <!-- Main heading -->
+          <h1 class="hero-title">
+            FIND CLOTHES<br />
+            THAT MATCHES<br />
+            YOUR STYLE
+          </h1>
+
+          <!-- Description -->
+          <p class="hero-description">
+            Browse through our diverse range of meticulously crafted garments,
+            designed to bring out your individuality and cater to your sense of
+            style.
+          </p>
+
+          <!-- Shop Now button -->
+          <button class="btn-shop-now" (click)="onShopNow()">Shop Now</button>
+
+          <!-- Statistics -->
+          <div class="statistics">
+            <div class="row">
+              <div class="col-4">
+                <div class="stat-item">
+                  <h3 class="stat-number">200+</h3>
+                  <p class="stat-label">International Brands</p>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="stat-item">
+                  <h3 class="stat-number">2,000+</h3>
+                  <p class="stat-label">High-Quality Products</p>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="stat-item">
+                  <h3 class="stat-number">30,000+</h3>
+                  <p class="stat-label">Happy Customers</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+      <div class="col-lg-6 col-md-12 hero-image">
+        <div class="image-wrapper">
+          <!-- Main image -->
+          <div class="hero-img">
+            <img
+              src="assets/images/hero.webp"
+              alt="Stylish couple wearing trendy clothes"
+              class="img-fluid"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- New Arrivals Section -->
+<section class="new-arrivals py-5" id="new-arrivals">
+  <div class="container">
+    <!-- Section Title -->
+    <div class="row">
+      <div class="col-12 text-center mb-5">
+        <h2 class="section-title">NEW ARRIVALS</h2>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row g-4">
+      <!-- Product 1: T-shirt With Tape Details -->
+      <div class="col-lg-3 col-md-6 col-sm-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="assets/images/product1.png"
+              alt="T-shirt With Tape Details"
+              class="img-fluid"
+            />
+          </div>
+          <div class="product-info mt-3">
+            <h5 class="product-name">T-shirt With Tape Details</h5>
+            <div class="rating mb-2">
+              <span class="stars">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star-half-alt text-warning"></i>
+              </span>
+              <span class="rating-text ms-1">4.5/5</span>
+            </div>
+            <div class="price">
+              <span class="current-price fw-bold">$120</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2: Skinny Fit Jeans -->
+      <div class="col-lg-3 col-md-6 col-sm-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="assets/images/product2.png"
+              alt="Skinny Fit Jeans"
+              class="img-fluid"
+            />
+          </div>
+          <div class="product-info mt-3">
+            <h5 class="product-name">Skinny Fit Jeans</h5>
+            <div class="rating mb-2">
+              <span class="stars">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star-half-alt text-warning"></i>
+              </span>
+              <span class="rating-text ms-1">4.5/5</span>
+            </div>
+            <div class="price">
+              <span class="current-price fw-bold">$240</span>
+              <span
+                class="original-price text-muted text-decoration-line-through ms-2"
+                >$260</span
+              >
+              <span class="discount-badge">-20%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3: Checkered Shirt -->
+      <div class="col-lg-3 col-md-6 col-sm-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="assets/images/product3.png"
+              alt="Checkered Shirt"
+              class="img-fluid"
+            />
+          </div>
+          <div class="product-info mt-3">
+            <h5 class="product-name">Checkered Shirt</h5>
+            <div class="rating mb-2">
+              <span class="stars">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star-half-alt text-warning"></i>
+              </span>
+              <span class="rating-text ms-1">4.5/5</span>
+            </div>
+            <div class="price">
+              <span class="current-price fw-bold">$180</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4: Sleeve Striped T-shirt -->
+      <div class="col-lg-3 col-md-6 col-sm-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="assets/images/product4.png"
+              alt="Sleeve Striped T-shirt"
+              class="img-fluid"
+            />
+          </div>
+          <div class="product-info mt-3">
+            <h5 class="product-name">Sleeve Striped T-shirt</h5>
+            <div class="rating mb-2">
+              <span class="stars">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star-half-alt text-warning"></i>
+              </span>
+              <span class="rating-text ms-1">4.5/5</span>
+            </div>
+            <div class="price">
+              <span class="current-price fw-bold">$240</span>
+              <span
+                class="original-price text-muted text-decoration-line-through ms-2"
+                >$160</span
+              >
+              <span class="discount-badge">-30%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View All Button -->
+    <div class="row mt-5">
+      <div class="col-12 text-center">
+        <button class="btn btn-view-all px-5 py-3" (click)="onShopNow()">
+          View All
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr />
+<!-- toP SELLING -->
+<section class="new-arrivals py-5" id="new-arrivals">
+  <div class="container">
+    <!-- Section Title -->
+    <div class="row">
+      <div class="col-12 text-center mb-5">
+        <h2 class="section-title">TOP SELLING</h2>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row g-4">
+      <!-- Product 5: Vertical Striped  Shirt -->
+      <div class="col-lg-3 col-md-6 col-sm-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="assets/images/product5.png"
+              alt="T-shirt With Tape Details"
+              class="img-fluid"
+            />
+          </div>
+          <div class="product-info mt-3">
+            <h5 class="product-name">Vertical Striped Shirt</h5>
+            <div class="rating mb-2">
+              <span class="stars">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star-half-alt text-warning"></i>
+              </span>
+              <span class="rating-text ms-1">5.0/5</span>
+            </div>
+            <div class="price">
+              <span class="current-price fw-bold">$186</span>
+              <span
+                class="original-price text-muted text-decoration-line-through ms-2"
+                >$232</span
+              >
+              <span class="discount-badge">-20%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6:  Courage Graphic T-Shirt -->
+      <div class="col-lg-3 col-md-6 col-sm-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="assets/images/product6.png"
+              alt="Skinny Fit Jeans"
+              class="img-fluid"
+            />
+          </div>
+          <div class="product-info mt-3">
+            <h5 class="product-name">Courage Graphic T-Shirt</h5>
+            <div class="rating mb-2">
+              <span class="stars">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star-half-alt text-warning"></i>
+              </span>
+              <span class="rating-text ms-1">4.0/5</span>
+            </div>
+            <div class="price">
+              <span class="current-price fw-bold">$145</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7: Checkered Shirt -->
+      <div class="col-lg-3 col-md-6 col-sm-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="assets/images/product7.png"
+              alt="Checkered Shirt"
+              class="img-fluid"
+            />
+          </div>
+          <div class="product-info mt-3">
+            <h5 class="product-name">Loosen Fit Bermuda Shorts</h5>
+            <div class="rating mb-2">
+              <span class="stars">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star-half-alt text-warning"></i>
+              </span>
+              <span class="rating-text ms-1">3.0/5</span>
+            </div>
+            <div class="price">
+              <span class="current-price fw-bold">$80</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8: Faded Skinny Jeans -->
+      <div class="col-lg-3 col-md-6 col-sm-6">
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="assets/images/product8.png"
+              alt="Sleeve Striped T-shirt"
+              class="img-fluid"
+            />
+          </div>
+          <div class="product-info mt-3">
+            <h5 class="product-name">Faded Skinny Jeans</h5>
+            <div class="rating mb-2">
+              <span class="stars">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star-half-alt text-warning"></i>
+              </span>
+              <span class="rating-text ms-1">4.5/5</span>
+            </div>
+            <div class="price">
+              <span class="current-price fw-bold">$210</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View All Button -->
+    <div class="row mt-5">
+      <div class="col-12 text-center">
+        <button class="btn btn-view-all px-5 py-3" (click)="onShopNow()">
+          View All
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--Browser-->
+
+<section class="browse-section" id="browse-style">
+  <h2>BROWSE BY DRESS STYLE</h2>
+  <div class="browse-grid">
+    <div class="browse-card">
+      <a href="/product">
+        <img src="assets/images/casual.webp" alt="Casual" />
+        <span>Casual</span>
+      </a>
+    </div>
+    <div class="browse-card">
+      <a href="/product">
+        <img src="assets/images/formal.webp" alt="Formal" />
+        <span>Formal</span>
+      </a>
+    </div>
+    <div class="browse-card">
+      <a href="/product">
+        <img src="assets/images/party.webp" alt="Party" />
+        <span>Party</span>
+      </a>
+    </div>
+    <div class="browse-card">
+      <a href="/product">
+        <img src="assets/images/gym.jpg" alt="Gym" />
+        <span>Gym</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!--subscripe-->
+<section class="newsletter">
+  <div class="newsletter-container">
+    <h2 class="newsletter-title">STAY UPTO DATE ABOUT OUR LATEST OFFERS</h2>
+    <form class="newsletter-form">
+      <input type="email" placeholder="Enter your email address" />
+      <button type="submit">Subscribe to Newsletter</button>
+    </form>
+  </div>
+</section>
+<!--footer-->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="navbar-brand fw-bold fs-2 text-dark" [routerLink]="['/home']">
+        SHOP.CO
+      </a>
+
+      <p style="color: gray">
+        We have clothes that suits your style and which you’re proud to wear.
+        From women to men.
+      </p>
+      <div class="footer-social">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div>
+        <h4>COMPANY</h4>
+        <a href="#">About</a>
+        <a href="#">Features</a>
+        <a href="#">Works</a>
+        <a href="#">Career</a>
+      </div>
+      <div>
+        <h4>HELP</h4>
+        <a href="#">Customer Support</a>
+        <a href="#">Delivery Details</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div>
+        <h4>FAQ</h4>
+        <a href="#">Account</a>
+        <a href="#">Manage Deliveries</a>
+        <a href="#">Orders</a>
+        <a href="#">Payments</a>
+      </div>
+      <div>
+        <h4>RESOURCES</h4>
+        <a href="#">Free EBooks</a>
+        <a href="#">Development Tutorial</a>
+        <a href="#">How To - Blog</a>
+        <a href="#">Youtube Playlist</a>
+      </div>
+    </div>
+  </div>
+  <hr />
+  <div class="footer-bottom">
+    <p style="color: gray">
+      All rights reserved.Shop.co © 2000-2023, All Rights Reserved
+    </p>
+  </div>
+</footer>

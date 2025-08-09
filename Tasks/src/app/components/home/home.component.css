@@ -1,0 +1,527 @@
+.hero-section {
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  padding: 2rem;
+  position: relative;
+}
+
+.content-wrapper {
+  max-width: 500px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #000;
+  margin-bottom: 1.5rem;
+  letter-spacing: -2px;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.btn-shop-now {
+  background: #000;
+  color: white;
+  border: none;
+  padding: 16px 54px;
+  border-radius: 62px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  margin-bottom: 3rem;
+  cursor: pointer;
+}
+
+.btn-shop-now:hover {
+  background: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.statistics {
+  margin-top: 2rem;
+}
+
+.stat-item {
+  text-align: left;
+  padding-right: 1rem;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.hero-image {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 80%;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+
+
+
+@keyframes twinkle {
+  0% { 
+    opacity: 0.5; 
+    transform: scale(1); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: scale(1.1); 
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 991.98px) {
+  .hero-section {
+    min-height: auto;
+  }
+  
+  .hero-content {
+    text-align: center;
+    padding-bottom: 0;
+  }
+  
+  .hero-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-description {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .statistics {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .stat-item {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-image {
+    height: 60vh;
+    margin-top: 2rem;
+  }
+  
+  
+}
+
+@media (max-width: 575.98px) {
+  .hero-title {
+    font-size: 2rem;
+    letter-spacing: -1px;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+  
+  .hero-content {
+    padding: 1rem;
+  }
+}
+
+/* NEW ARRIVALS*/
+
+new-arrivals {
+  background-color: #fff;
+  padding: 80px 0;
+}
+
+.section-title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin-bottom: 0;
+}
+
+.product-card {
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.product-image {
+  background-color: #f0f0f0;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.product-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 0.5rem;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.rating-text {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.current-price {
+  font-size: 1.5rem;
+  color: #000;
+}
+
+.original-price {
+  font-size: 1.5rem;
+}
+
+.discount-badge {
+  background-color: rgba(255, 51, 51, 0.1);
+  color: #ff3333;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.btn-view-all {
+  background: transparent;
+  border: 1px solid #000;
+  color: #000;
+  font-weight: 500;
+  font-size: 1rem;
+  border-radius: 62px;
+  transition: all 0.3s ease;
+  min-width: 218px;
+}
+
+.btn-view-all:hover {
+  background: #000;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 991.98px) {
+  .section-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .new-arrivals {
+    padding: 60px 0;
+  }
+  
+  .product-name {
+    font-size: 1.1rem;
+  }
+  
+  .current-price {
+    font-size: 1.25rem;
+  }
+  
+  .original-price {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .section-title {
+    font-size: 1.75rem;
+  }
+  
+  .new-arrivals {
+    padding: 40px 0;
+  }
+  
+  .btn-view-all {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+
+/*Browser*/
+
+
+.browse-section {
+  background-color: #f1f1f1;
+  border-radius: 15px;
+  padding: 30px;
+  margin: 50px;
+  text-align: center;
+}
+
+.browse-section h2 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.browse-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.browse-card {
+  position: relative;
+  border-radius: 25px;
+  overflow: hidden;
+}
+
+.browse-card img {
+  width: 100%;
+  height: 250px; 
+  object-fit: contain;
+  background-color: #fff;
+}
+
+.browse-card span {
+  position: absolute;
+  top: 10px; 
+  left: 10px; 
+  color: black;
+  font-weight: bold;
+  font-size: 2rem;
+  background-color: rgba(255, 255, 255, 0.7); 
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+/* 📱 Responsive Design */
+@media (max-width: 992px) { /* تابلت */
+  .browse-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) { /* موبايل */
+  .browse-grid {
+    grid-template-columns: 1fr;
+  }
+  .browse-card img {
+    height: 200px;
+  }
+}
+
+/*subscripe*/
+
+.newsletter {
+  background: black;
+  color: white;
+  padding: 30px;
+  margin: 50px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+}
+
+/*NEWS LETTER*/
+.newsletter-container {
+  display: flex;
+  align-items: center; 
+  justify-content: center; 
+  padding: 30px;
+}
+
+.newsletter-title {
+  text-align: center; 
+  margin-bottom: 20px;
+  font-size: 2rem; 
+}
+
+.newsletter-form {
+    display: grid;
+  flex-wrap: wrap; 
+  gap: 10px;
+  justify-content: center; 
+  width: 100%;
+  max-width: 900px; 
+}
+
+.newsletter-form input {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 30px;
+  flex: 1 1 auto;
+  min-width: 500px;
+  font-size: 1rem;
+}
+
+.newsletter-form button {
+  
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: black;
+  padding: 12px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Footer */
+.footer {
+  background: #f5f5f5;
+  padding: 30px 20px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-brand {
+  max-width: 300px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-links h4 {
+  font-weight: bold;
+  font-size: medium;
+}
+
+.footer-links a {
+  display: block;
+  margin: 5px 0;
+  color: gray;
+  text-decoration: none;
+}
+.footer-social {
+  display: flex;          /* يخليهم صف أفقي */
+  gap: 10px;              /* مسافة بين الأيقونات */
+}
+
+.footer-social a {
+  display: flex;          /* توسيط الأيقونة جوة الدايرة */
+  align-items: center;    /* توسيط عمودي */
+  justify-content: center;/* توسيط أفقي */
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ccc;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+  background: #333;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .newsletter-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .newsletter-form {
+    justify-content: center;
+    width: 100%;
+  }
+  .footer-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-links {
+    justify-content: center;
+  }
+}
