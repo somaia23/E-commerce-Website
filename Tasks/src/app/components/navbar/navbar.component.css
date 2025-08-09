@@ -1,0 +1,47 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;  
+  width: 100%;         
+  z-index: 1000;      
+}
+
+.navbar-brand {
+  font-size: 2rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.5px;
+}
+
+.nav-link {
+  font-weight: 500 !important;
+  color: #000 !important;
+  padding: 0.5rem 1rem !important;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #666 !important;
+}
+
+.input-group-text {
+  background-color: #f8f9fa !important;
+  border: 1px solid #dee2e6 !important;
+}
+
+.form-control {
+  background-color: #f8f9fa !important;
+  border: 1px solid #dee2e6 !important;
+}
+
+.form-control:focus {
+  background-color: #f8f9fa !important;
+  border-color: #86b7fe !important;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
+}
+
+@media (max-width: 991.98px) {
+  .input-group {
+    width: 100% !important;
+    margin-top: 1rem;
+  }
+}
