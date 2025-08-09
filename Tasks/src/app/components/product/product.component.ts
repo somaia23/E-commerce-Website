@@ -3,11 +3,12 @@ import { SearchService } from '../../service/search.service';
 import { ProductService } from '../../service/product.service';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
+import { RouterModule } from '@angular/router'; // ✅ استيراد الراوتر لينك
 
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule, HttpClientModule],
+  imports: [CommonModule, HttpClientModule, RouterModule], // ✅ إضافة RouterModule هنا
   templateUrl: './product.component.html',
   styleUrl: './product.component.css',
 })
@@ -21,7 +22,9 @@ export class ProductComponent implements OnInit {
     this.productService.readAllProducts().subscribe((products: any) => {
       this.products = products;
       this.filteredProducts = products;
+      console.log('📦 البيانات المستلمة من السيرفر:', this.filteredProducts);
     });
+    
     this.searchService.searchTerm$.subscribe((term: string) => {
       this.filterProducts(term);
     });
