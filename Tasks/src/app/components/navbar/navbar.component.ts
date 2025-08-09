@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, Output, EventEmitter } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { SearchService } from '../../service/search.service';
+import { CartService } from '../../service/cart.service';
 
 @Component({
   selector: 'app-navbar',
@@ -14,11 +15,30 @@ import { SearchService } from '../../service/search.service';
 export class NavbarComponent {
   isAdmin: boolean = true;
   searchTerm: string = '';
+  cartItemCount: number = 0;
   @Output() searchChanged = new EventEmitter<string>();
 
-  constructor(private searchService: SearchService) {}
+  constructor(
+    private searchService: SearchService,
+    private cartService: CartService,
+    private router: Router
+  ) {
+    this.cartService.cartItems$.subscribe(items => {
+      this.cartItemCount = this.cartService.getCartItemCount();
+    });
+  }
 
   onSearchChange() {
     this.searchService.setSearchTerm(this.searchTerm);
+    if (this.searchTerm.trim() && !this.router.url.includes('/product')) {
+      this.router.navigate(['/product']);
+    }
+  }
+
+  onSearchSubmit(event: Event) {
+    event.preventDefault();
+    if (this.searchTerm.trim()) {
+      this.router.navigate(['/product']);
+    }
   }
 }

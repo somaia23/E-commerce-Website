@@ -1,30 +1,39 @@
 import { Component, OnInit } from '@angular/core';
 import { SearchService } from '../../service/search.service';
 import { ProductService } from '../../service/product.service';
+import { CartService } from '../../service/cart.service';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
-import { RouterModule } from '@angular/router'; // ✅ استيراد الراوتر لينك
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, RouterModule], // ✅ إضافة RouterModule هنا
+  imports: [CommonModule, HttpClientModule, FormsModule, RouterModule],
   templateUrl: './product.component.html',
   styleUrl: './product.component.css',
 })
 export class ProductComponent implements OnInit {
   products: any[] = [];
   filteredProducts: any[] = [];
+  quantities: { [key: number]: number } = {};
 
-  constructor(private searchService: SearchService, private productService: ProductService) {}
+  constructor(
+    private searchService: SearchService, 
+    private productService: ProductService,
+    private cartService: CartService
+  ) {}
 
   ngOnInit() {
     this.productService.readAllProducts().subscribe((products: any) => {
       this.products = products;
       this.filteredProducts = products;
-      console.log('📦 البيانات المستلمة من السيرفر:', this.filteredProducts);
+      // Initialize quantities for all products
+      this.products.forEach(product => {
+        this.quantities[product.id] = 1;
+      });
     });
-    
     this.searchService.searchTerm$.subscribe((term: string) => {
       this.filterProducts(term);
     });
@@ -44,5 +53,21 @@ export class ProductComponent implements OnInit {
         (typeof product.category === 'string' && product.category.toLowerCase().includes(lowerTerm))
       )
     );
+    console.log('Filtered Products:', this.filteredProducts);
+    console.log('Search Term:', term);
+    console.log('Original Products:', this.products);
+  }
+
+  addToCart(product: any) {
+    const quantity = this.quantities[product.id] || 1;
+    this.cartService.addToCart(product, quantity);
+    // Reset quantity to 1 after adding to cart
+    this.quantities[product.id] = 1;
+  }
+
+  updateQuantity(productId: number, newQuantity: number) {
+    if (newQuantity >= 1) {
+      this.quantities[productId] = newQuantity;
+    }
   }
 }
