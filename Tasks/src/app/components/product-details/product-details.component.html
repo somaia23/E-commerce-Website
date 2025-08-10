@@ -110,6 +110,7 @@
                 [(ngModel)]="quantity"
                 min="1"
                 [max]="product.stock || 99"
+                [class.is-invalid]="isQuantityExceedingStock()"
               />
               <button
                 class="btn btn-outline-secondary"
@@ -120,18 +121,30 @@
                 +
               </button>
             </div>
+            <div
+              class="invalid-feedback d-block"
+              *ngIf="isQuantityExceedingStock()"
+            >
+              Quantity cannot exceed available stock ({{ product.stock }})
+            </div>
           </div>
 
           <div class="d-grid gap-2">
             <button
               class="btn btn-primary btn-lg add-to-cart-btn"
               (click)="addToCart()"
-              [disabled]="!product.stock || product.stock === 0"
+              [disabled]="
+                !product.stock ||
+                product.stock === 0 ||
+                isQuantityExceedingStock()
+              "
             >
               <i class="fas fa-shopping-cart me-2"></i>
               {{
                 product.stock && product.stock > 0
-                  ? "Add to Cart"
+                  ? isQuantityExceedingStock()
+                    ? "Quantity Exceeds Stock"
+                    : "Add to Cart"
                   : "Out of Stock"
               }}
             </button>

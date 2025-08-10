@@ -119,6 +119,7 @@
                   (change)="updateQuantity(product.id, quantities[product.id])"
                   min="1"
                   max="{{ product.stock || 99 }}"
+                  [class.is-invalid]="isQuantityExceedingStock(product)"
                 />
                 <button
                   class="btn btn-sm btn-outline-secondary ms-2"
@@ -136,6 +137,12 @@
                 </button>
               </div>
             </div>
+            <div
+              class="invalid-feedback d-block"
+              *ngIf="isQuantityExceedingStock(product)"
+            >
+              Quantity cannot exceed available stock ({{ product.stock }})
+            </div>
           </div>
 
           <!-- Add to Cart Button -->
@@ -143,11 +150,17 @@
             <button
               class="btn btn-outline-primary w-100 add-to-cart-btn"
               (click)="addToCart(product)"
-              [disabled]="!product.stock || product.stock === 0"
+              [disabled]="
+                !product.stock ||
+                product.stock === 0 ||
+                isQuantityExceedingStock(product)
+              "
             >
               {{
                 product.stock && product.stock > 0
-                  ? "Add to Cart"
+                  ? isQuantityExceedingStock(product)
+                    ? "Quantity Exceeds Stock"
+                    : "Add to Cart"
                   : "Out of Stock"
               }}
             </button>

@@ -9,6 +9,7 @@ export interface CartItem {
   quantity: number;
   thumbnail: string;
   category?: string;
+  stock?: number;
 }
 
 @Injectable({
@@ -33,9 +34,13 @@ export class CartService {
     const existingItem = currentItems.find(item => item.id === product.id);
 
     if (existingItem) {
-      // Update quantity if item already exists
-      existingItem.quantity += quantity;
-      this.updateCart([...currentItems]);
+      // Update quantity if item already exists, but don't exceed stock
+      const newQuantity = existingItem.quantity + quantity;
+      if (newQuantity <= (product.stock || 99)) {
+        existingItem.quantity = newQuantity;
+        existingItem.stock = product.stock; // Update stock information
+        this.updateCart([...currentItems]);
+      }
     } else {
       // Add new item
       const newItem: CartItem = {
@@ -44,7 +49,8 @@ export class CartService {
         price: product.price,
         quantity: quantity,
         thumbnail: product.thumbnail,
-        category: product.category
+        category: product.category,
+        stock: product.stock
       };
       this.updateCart([...currentItems, newItem]);
     }

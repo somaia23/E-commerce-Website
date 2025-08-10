@@ -39,8 +39,13 @@ export class ProductDetailsComponent implements OnInit {
     }
   }
 
+  // Add method to check if quantity exceeds stock
+  isQuantityExceedingStock(): boolean {
+    return this.quantity > (this.product?.stock || 0);
+  }
+
   addToCart() {
-    if (this.product && this.quantity > 0) {
+    if (this.product && this.quantity > 0 && !this.isQuantityExceedingStock()) {
       this.cartService.addToCart(this.product, this.quantity);
       // Reset quantity after adding to cart
       this.quantity = 1;

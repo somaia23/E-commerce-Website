@@ -70,16 +70,24 @@ export class ProductComponent implements OnInit {
     console.log('Original Products:', this.products);
   }
 
-  addToCart(product: any) {
-    const quantity = this.quantities[product.id] || 1;
-    this.cartService.addToCart(product, quantity);
-    // Reset quantity to 1 after adding to cart
-    this.quantities[product.id] = 1;
-  }
-
   updateQuantity(productId: number, newQuantity: number) {
     if (newQuantity >= 1) {
       this.quantities[productId] = newQuantity;
+    }
+  }
+
+  // Add method to check if quantity exceeds stock for a specific product
+  isQuantityExceedingStock(product: any): boolean {
+    const quantity = this.quantities[product.id] || 1;
+    return quantity > (product.stock || 0);
+  }
+
+  addToCart(product: any) {
+    const quantity = this.quantities[product.id] || 1;
+    if (!this.isQuantityExceedingStock(product)) {
+      this.cartService.addToCart(product, quantity);
+      // Reset quantity to 1 after adding to cart
+      this.quantities[product.id] = 1;
     }
   }
 }
