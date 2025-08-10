@@ -194,10 +194,10 @@
         </form>
       </div>
     </div>
-    <!--  until fix the the responsive -->
-    <div class="col-12"style="overflow-x: hidden;"> 
-      <div >
-        <table  class="table table-bordered table-hover text-center">
+
+    <div class="col-12">
+      <div>
+        <table class="table table-bordered table-hover text-center equal-table">
           <thead>
             <tr class="table-dark">
               <th>ID</th>
@@ -211,10 +211,10 @@
             </tr>
           </thead>
           <tbody>
-            <tr  *ngFor="let product of products">
+            <tr *ngFor="let product of products">
               <td>{{ product.id }}</td>
               <td>{{ product.title }}</td>
-              <td style="max-width: 50px ; overflow: hidden;" >{{ product.description }}</td>
+              <td>{{ product.description }}</td>
               <td>{{ product.price }}</td>
               <td>{{ product.category }}</td>
               <td>{{ product.stock }}</td>
