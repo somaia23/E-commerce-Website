@@ -1,0 +1,276 @@
+<div class="container mb-5" *ngIf="product" style="margin-top: 150px">
+  <div class="row g-4">
+    <!-- Product Image -->
+    <div class="col-md-6">
+      <div class="product-image-container">
+        <img
+          [src]="product.images ? product.images[0] : product.thumbnail"
+          [alt]="product.title"
+          class="img-fluid rounded-3 shadow-lg product-image"
+        />
+        <div class="image-overlay">
+          <span
+            class="badge bg-success position-absolute top-0 start-0 m-3"
+            *ngIf="product.stock > 0"
+          >
+            In Stock
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Details -->
+    <div class="col-md-6">
+      <div class="product-details h-100 d-flex flex-column">
+        <!-- Title -->
+        <h1 class="product-title mb-3">{{ product.title }}</h1>
+
+        <!-- Rating -->
+        <div class="rating-section mb-3">
+          <div class="stars-container d-inline-flex align-items-center">
+            <span class="stars text-warning me-2">
+              <i
+                class="fas fa-star"
+                *ngFor="let star of [1, 2, 3, 4, 5]; let i = index"
+                [class.text-muted]="i >= product.rating"
+              ></i>
+            </span>
+            <span class="rating-text">
+              <strong>{{ product.rating }}</strong
+              >/5
+              <small class="text-muted"
+                >({{ product.reviews?.length || 0 }} reviews)</small
+              >
+            </span>
+          </div>
+        </div>
+
+        <!-- Price Section -->
+        <div class="price-section mb-4">
+          <div class="d-flex align-items-baseline flex-wrap gap-2">
+            <h2 class="current-price text-primary mb-0">
+              ${{ product.price }}
+            </h2>
+            <h5
+              class="original-price text-decoration-line-through text-muted mb-0"
+            >
+              ${{
+                (
+                  product.price /
+                  (1 - product.discountPercentage / 100)
+                ).toFixed(2)
+              }}
+            </h5>
+            <span class="badge bg-danger discount-badge fs-6">
+              {{ product.discountPercentage }}% OFF
+            </span>
+          </div>
+          <div class="savings-text mt-2">
+            <small class="text-success fw-semibold">
+              You save ${{
+                (
+                  product.price / (1 - product.discountPercentage / 100) -
+                  product.price
+                ).toFixed(2)
+              }}
+            </small>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="description-section mb-4">
+          <p
+            class="product-description text-muted lh-base text-wrap text-break"
+          >
+            {{ product.description }}
+          </p>
+        </div>
+
+        <!-- Features/Category -->
+        <div class="features-section mb-4" *ngIf="product.category">
+          <span class="badge bg-light text-dark border category-badge">
+            <i class="fas fa-tag me-1"></i>{{ product.category }}
+          </span>
+        </div>
+
+        <!-- Add to Cart Section -->
+        <div class="cart-section mt-auto">
+          <div class="quantity-selector mb-3">
+            <label class="form-label fw-semibold">Quantity:</label>
+            <div class="input-group quantity-input" style="max-width: 120px">
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+                (click)="updateQuantity(-1)"
+                [disabled]="quantity <= 1"
+              >
+                -
+              </button>
+              <input
+                type="number"
+                class="form-control text-center"
+                [(ngModel)]="quantity"
+                min="1"
+                [max]="product.stock || 99"
+                [class.is-invalid]="isQuantityExceedingStock()"
+              />
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+                (click)="updateQuantity(1)"
+                [disabled]="quantity >= (product.stock || 99)"
+              >
+                +
+              </button>
+            </div>
+            <div
+              class="invalid-feedback d-block"
+              *ngIf="isQuantityExceedingStock()"
+            >
+              Quantity cannot exceed available stock ({{ product.stock }})
+            </div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button
+              class="btn btn-primary btn-lg add-to-cart-btn"
+              (click)="addToCart()"
+              [disabled]="
+                !product.stock ||
+                product.stock === 0 ||
+                isQuantityExceedingStock()
+              "
+            >
+              <i class="fas fa-shopping-cart me-2"></i>
+              {{
+                product.stock && product.stock > 0
+                  ? isQuantityExceedingStock()
+                    ? "Quantity Exceeds Stock"
+                    : "Add to Cart"
+                  : "Out of Stock"
+              }}
+            </button>
+            <button
+              class="btn"
+              [class.btn-outline-danger]="!isInWishlist"
+              [class.btn-danger]="isInWishlist"
+              (click)="toggleWishlist()"
+            >
+              <i class="fas fa-heart me-2" *ngIf="isInWishlist"></i>
+              <i class="far fa-heart me-2" *ngIf="!isInWishlist"></i>
+              {{ isInWishlist ? "Remove from Wishlist" : "Add to Wishlist" }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div class="trust-indicators mt-4 pt-3 border-top">
+          <div class="row text-center">
+            <div class="col-4">
+              <i class="fas fa-shipping-fast text-primary mb-1"></i>
+              <div class="small">Free Shipping</div>
+            </div>
+            <div class="col-4">
+              <i class="fas fa-shield-alt text-success mb-1"></i>
+              <div class="small">Secure Payment</div>
+            </div>
+            <div class="col-4">
+              <i class="fas fa-undo text-info mb-1"></i>
+              <div class="small">Easy Returns</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .container {
+    margin-top: 5rem;
+  }
+  .product-image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+
+  .product-image {
+    transition: transform 0.3s ease;
+  }
+
+  .product-image:hover {
+    transform: scale(1.05);
+  }
+
+  .product-title {
+    font-weight: 700;
+    color: #2c3e50;
+    line-height: 1.2;
+  }
+
+  .current-price {
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+
+  .original-price {
+    font-size: 1.25rem;
+  }
+
+  .discount-badge {
+    padding: 0.5rem 0.75rem;
+    font-weight: 600;
+  }
+
+  .stars i {
+    font-size: 1.1rem;
+  }
+
+  .product-description {
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .category-badge {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .quantity-input {
+    border-radius: 0.375rem;
+    overflow: hidden;
+  }
+
+  .add-to-cart-btn {
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .add-to-cart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  }
+
+  .trust-indicators i {
+    font-size: 1.5rem;
+    display: block;
+  }
+
+  .trust-indicators .small {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #6c757d;
+  }
+
+  @media (max-width: 768px) {
+    .current-price {
+      font-size: 2rem;
+    }
+
+    .product-title {
+      font-size: 1.5rem;
+    }
+  }
+</style>

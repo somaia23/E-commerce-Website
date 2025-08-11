@@ -1,0 +1,12 @@
+.equal-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.equal-table th,
+.equal-table td {
+  width: calc(100% / 8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
