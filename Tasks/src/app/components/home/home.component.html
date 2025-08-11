@@ -32,7 +32,7 @@
               <div class="col-4">
                 <div class="stat-item">
                   <h3 class="stat-number">{{ stats.products }}+</h3>
-                  <p class="stat-label">High-Quality Products</p>
+                  <p class="stat-label text-nowrap">Hight Quality Products</p>
                 </div>
               </div>
               <div class="col-4">
@@ -260,7 +260,10 @@
     <h2 class="newsletter-title">STAY UPTO DATE ABOUT OUR LATEST OFFERS</h2>
     <form class="newsletter-form">
       <input type="email" placeholder="Enter your email address" />
-      <button type="submit">Subscribe to Newsletter</button>
+      <!-- <button type="submit">Subscribe to Newsletter</button> -->
+      <button type="submit" class="btn btn-light">
+        Subscribe to Newsletter
+      </button>
     </form>
   </div>
 </section>
@@ -269,7 +272,7 @@
   <div class="footer-top">
     <div class="footer-brand">
       <a class="navbar-brand fw-bold fs-2 text-dark" [routerLink]="['/home']">
-        SHOP.CO
+        SHOPOLLO
       </a>
 
       <p style="color: gray">
@@ -277,10 +280,18 @@
         From women to men.
       </p>
       <div class="footer-social">
-        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
-        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" title="Facebook " class="text-decoration-none"
+          ><i class="fab fa-facebook-f"></i
+        ></a>
+        <a href="#" title="Instagram " class="text-decoration-none"
+          ><i class="fab fa-instagram"></i
+        ></a>
+        <a href="#" title="Twitter " class="text-decoration-none"
+          ><i class="fab fa-twitter"></i
+        ></a>
+        <a href="#" title="YouTube " class="text-decoration-none"
+          ><i class="fab fa-youtube"></i
+        ></a>
       </div>
     </div>
 
@@ -318,7 +329,7 @@
   <hr />
   <div class="footer-bottom">
     <p style="color: gray">
-      All rights reserved.Shop.co © 2000-2023, All Rights Reserved
+      All rights reserved.shopollo © 2000-2023, All Rights Reserved
     </p>
   </div>
 </footer>

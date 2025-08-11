@@ -205,6 +205,15 @@ new-arrivals {
   background: #fff;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: pointer;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+}
+
+.product-info {
+  padding: 16px 16px 32px 16px;
 }
 
 .product-card:hover {
@@ -214,12 +223,16 @@ new-arrivals {
 
 .product-image {
   background-color: #f0f0f0;
-  border-radius: 20px;
+  border-radius: 20px 20px 0px 0px;
   overflow: hidden;
   aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  -webkit-border-radius: 20px 20px 0px 0px;
+  -moz-border-radius: 20px 20px 0px 0px;
+  -ms-border-radius: 20px 20px 0px 0px;
+  -o-border-radius: 20px 20px 0px 0px;
 }
 
 .product-image img {
@@ -593,7 +606,7 @@ new-arrivals {
   padding: 12px 20px;
   border: none;
   border-radius: 30px;
-  background: white;
+  /* background: white; */
   color: black;
   padding: 12px 20px;
   font-size: 1rem;
