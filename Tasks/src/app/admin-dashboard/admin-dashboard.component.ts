@@ -22,6 +22,13 @@ export class AdminDashboardComponent implements OnInit {
   products: any[] = [];
   successMsg: string = "";
 
+  
+  allProducts: any[] = []; 
+  currentPage: number = 1;
+  itemsPerPage: number = 5;
+  totalPages: number = 0;
+  paginatedProducts: any[] = [];
+
   myForm = new FormGroup({
     title: new FormControl("", [Validators.required, Validators.minLength(3)]),
     description: new FormControl("", [
@@ -91,12 +98,73 @@ export class AdminDashboardComponent implements OnInit {
   loadAllProducts(): void {
     this.service.readAllProducts().subscribe({
       next: (data: any) => {
-        this.products = data;
+        this.allProducts = data;
+        this.products = data; 
+        this.updatePagination();
       },
       error: (err) => {
         console.log(err);
       },
     });
+  }
+
+  updatePagination(): void {
+    this.totalPages = Math.ceil(this.allProducts.length / this.itemsPerPage);
+    
+    
+    if (this.currentPage > this.totalPages) {
+      this.currentPage = Math.max(1, this.totalPages);
+    }
+    
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    this.paginatedProducts = this.allProducts.slice(startIndex, endIndex);
+  }
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+      this.updatePagination();
+    }
+  }
+
+  goToPreviousPage(): void {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+      this.updatePagination();
+    }
+  }
+
+  goToNextPage(): void {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.updatePagination();
+    }
+  }
+
+  changeItemsPerPage(newSize: number): void {
+    this.itemsPerPage = newSize;
+    this.currentPage = 1; 
+    this.updatePagination();
+  }
+
+  getPageNumbers(): number[] {
+    const pages: number[] = [];
+    const maxVisiblePages = 5;
+    
+    let startPage = Math.max(1, this.currentPage - Math.floor(maxVisiblePages / 2));
+    let endPage = Math.min(this.totalPages, startPage + maxVisiblePages - 1);
+    
+    
+    if (endPage - startPage + 1 < maxVisiblePages) {
+      startPage = Math.max(1, endPage - maxVisiblePages + 1);
+    }
+    
+    for (let i = startPage; i <= endPage; i++) {
+      pages.push(i);
+    }
+    
+    return pages;
   }
 
   loadProduct(id: number): void {
@@ -119,10 +187,11 @@ export class AdminDashboardComponent implements OnInit {
         this.service.updateProduct(formData, this.productId).subscribe({
           next: () => {
             this.successMsg = "Product updated successfully!";
-
             this.loadAllProducts();
             this.myForm.reset();
             this.productId = null;
+            
+            setTimeout(() => this.successMsg = "", 3000);
           },
           error: (err) => {
             console.log(err);
@@ -134,6 +203,8 @@ export class AdminDashboardComponent implements OnInit {
             this.successMsg = "Product added successfully!";
             this.loadAllProducts();
             this.myForm.reset();
+            
+            setTimeout(() => this.successMsg = "", 3000);
           },
           error: (err) => {
             console.log(err);
@@ -146,7 +217,10 @@ export class AdminDashboardComponent implements OnInit {
   deleteBtnProduct(id: number): void {
     this.service.deleteProduct(id).subscribe({
       next: () => {
+        
+        this.allProducts = this.allProducts.filter((p) => p.id !== id);
         this.products = this.products.filter((p) => p.id !== id);
+        this.updatePagination();
       },
       error: (err) => {
         console.log(err);
@@ -185,5 +259,14 @@ export class AdminDashboardComponent implements OnInit {
 
   get isEditMode(): boolean {
     return this.productId !== null;
+  }
+
+  
+  get startItem(): number {
+    return (this.currentPage - 1) * this.itemsPerPage + 1;
+  }
+
+  get endItem(): number {
+    return Math.min(this.currentPage * this.itemsPerPage, this.allProducts.length);
   }
 }

@@ -14,19 +14,23 @@ import { Router } from '@angular/router';
   styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnInit {
+  
   products: any[] = [];
   newArrivals: any[] = [];
   topSelling: any[] = [];
   loading: boolean = true;
   
-  // Dynamic statistics
+  
+  private productImageIndexes: { [productId: number]: number } = {};
+  
+  
   stats = {
     brands: 0,
     products: 0,
     customers: 0
   };
 
-  // Dynamic categories - will be populated from actual product data
+  
   categories: any[] = [];
 
   constructor(
@@ -45,17 +49,20 @@ export class HomeComponent implements OnInit {
       next: (products: any) => {
         this.products = products;
         
-        // Get first 4 products for new arrivals section
-        this.newArrivals = products.slice(0, 4);
         
-        // Get top 4 highest-rated products for top selling section
+        this.newArrivals = products.filter((p:any) => p.category !== 'groceries' && p.images.length > 1).slice(0,8);
+        
+        
         this.topSelling = this.getTopSellingProducts(products);
         
-        // Calculate dynamic statistics
+        
         this.calculateStats(products);
         
-        // Generate categories from actual product data
+        
         this.generateCategories(products);
+        
+        
+        this.initializeImageIndexes(products);
         
         this.loading = false;
       },
@@ -67,26 +74,30 @@ export class HomeComponent implements OnInit {
   }
 
   getTopSellingProducts(products: any[]): any[] {
-    // Sort products by rating (highest first) and take top 4
+    
+    const newArrivalIds = this.newArrivals.map(p => p.id);
+    
+    
     return products
+      .filter(product => !newArrivalIds.includes(product.id) && product.category !== 'groceries' && product.images.length > 1)
       .sort((a, b) => (b.rating || 0) - (a.rating || 0))
-      .slice(0, 4);
+      .slice(0,8 );
   }
 
   calculateStats(products: any[]) {
-    // Calculate unique brands
+    
     const uniqueBrands = new Set(products.map(p => p.brand || 'Unknown'));
     this.stats.brands = uniqueBrands.size;
     
-    // Total products
+    
     this.stats.products = products.length;
     
-    // Simulate customer count based on product popularity
+    
     this.stats.customers = Math.floor(products.reduce((sum, p) => sum + (p.rating * 1000), 0));
   }
 
   generateCategories(products: any[]) {
-    // Get unique categories from products
+    
     const categoryMap = new Map<string, { count: number, sampleImage: string }>();
     
     products.forEach(product => {
@@ -103,12 +114,12 @@ export class HomeComponent implements OnInit {
       }
     });
 
-    // Convert to array and sort by count (most popular first)
+    
     const sortedCategories = Array.from(categoryMap.entries())
       .sort((a, b) => b[1].count - a[1].count)
-      .slice(0, 4); // Take top 4 categories
+      .slice(0, 4); 
 
-    // Create category objects with sample images from products
+    
     this.categories = sortedCategories.map(([categoryName, data]) => ({
       name: categoryName,
       count: data.count,
@@ -117,9 +128,71 @@ export class HomeComponent implements OnInit {
   }
 
   getCategoryImage(categoryName: string, index: number): string {
-    // This method is no longer needed since we're using product images directly
-    // Keeping it for backward compatibility but it won't be used
+    
+    
     return '/assets/images/casual.webp';
+  }
+
+  
+  initializeImageIndexes(products: any[]): void {
+    products.forEach(product => {
+      if (!(product.id in this.productImageIndexes)) {
+        this.productImageIndexes[product.id] = 0;
+      }
+    });
+  }
+
+  
+  getCurrentImage(product: any): string {
+    if (!product.images || product.images.length === 0) {
+      return product.thumbnail || '';
+    }
+    
+    const currentIndex = this.getCurrentImageIndex(product);
+    return product.images[currentIndex] || product.thumbnail || '';
+  }
+
+  
+  getCurrentImageIndex(product: any): number {
+    return this.productImageIndexes[product.id] || 0;
+  }
+
+  
+  nextImage(event: Event, product: any): void {
+    event.stopPropagation(); 
+    
+    if (!product.images || product.images.length <= 1) return;
+    
+    const currentIndex = this.getCurrentImageIndex(product);
+    const nextIndex = Math.min(currentIndex + 1, product.images.length - 1);
+    
+    this.productImageIndexes[product.id] = nextIndex;
+  }
+
+  
+  previousImage(event: Event, product: any): void {
+    event.stopPropagation(); 
+    
+    if (!product.images || product.images.length <= 1) return;
+    
+    const currentIndex = this.getCurrentImageIndex(product);
+    const prevIndex = Math.max(currentIndex - 1, 0);
+    
+    this.productImageIndexes[product.id] = prevIndex;
+  }
+
+  
+  setCurrentImage(event: Event, product: any, index: number): void {
+    event.stopPropagation(); 
+    
+    if (!product.images || index < 0 || index >= product.images.length) return;
+    
+    this.productImageIndexes[product.id] = index;
+  }
+
+  
+  resetImageIndexes(): void {
+    this.productImageIndexes = {};
   }
 
   onShopNow() {

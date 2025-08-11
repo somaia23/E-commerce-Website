@@ -19,8 +19,14 @@ export class ProductComponent implements OnInit {
   filteredProducts: any[] = [];
   quantities: { [key: number]: number } = {};
 
+  
+  currentPage: number = 1;
+  itemsPerPage: number = 9; 
+  totalPages: number = 0;
+  paginatedProducts: any[] = [];
+
   constructor(
-    private searchService: SearchService, 
+    private searchService: SearchService,
     private productService: ProductService,
     private cartService: CartService,
     private route: ActivatedRoute
@@ -30,22 +36,26 @@ export class ProductComponent implements OnInit {
     this.productService.readAllProducts().subscribe((products: any) => {
       this.products = products;
       this.filteredProducts = products;
-      // Initialize quantities for all products
+      
+      
       this.products.forEach(product => {
         this.quantities[product.id] = 1;
       });
 
-      // Check for category query parameter AFTER products are loaded
+      
+      this.updatePagination();
+
+      
       this.route.queryParams.subscribe(params => {
         if (params['category']) {
           const category = params['category'];
-          // Set the search term to the category
+          
           this.searchService.setSearchTerm(category);
         }
       });
     });
 
-    // Subscribe to search term changes
+    
     this.searchService.searchTerm$.subscribe((term: string) => {
       this.filterProducts(term);
     });
@@ -54,20 +64,96 @@ export class ProductComponent implements OnInit {
   filterProducts(term: string) {
     if (!term) {
       this.filteredProducts = this.products;
-      return;
+    } else {
+      const lowerTerm = term.toLowerCase();
+      this.filteredProducts = this.products.filter(product =>
+        product &&
+        typeof product === 'object' &&
+        (
+          (typeof product.title === 'string' && product.title.toLowerCase().includes(lowerTerm)) ||
+          (typeof product.category === 'string' && product.category.toLowerCase().includes(lowerTerm))
+        )
+      );
     }
-    const lowerTerm = term.toLowerCase();
-    this.filteredProducts = this.products.filter(product =>
-      product &&
-      typeof product === 'object' &&
-      (
-        (typeof product.title === 'string' && product.title.toLowerCase().includes(lowerTerm)) ||
-        (typeof product.category === 'string' && product.category.toLowerCase().includes(lowerTerm))
-      )
-    );
+    
     console.log('Filtered Products:', this.filteredProducts);
     console.log('Search Term:', term);
     console.log('Original Products:', this.products);
+    
+    
+    this.currentPage = 1;
+    this.updatePagination();
+  }
+
+  updatePagination(): void {
+    this.totalPages = Math.ceil(this.filteredProducts.length / this.itemsPerPage);
+    
+    
+    if (this.currentPage > this.totalPages) {
+      this.currentPage = Math.max(1, this.totalPages);
+    }
+    
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    this.paginatedProducts = this.filteredProducts.slice(startIndex, endIndex);
+  }
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+      this.updatePagination();
+      
+      this.scrollToTop();
+    }
+  }
+
+  goToPreviousPage(): void {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+      this.updatePagination();
+      this.scrollToTop();
+    }
+  }
+
+  goToNextPage(): void {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.updatePagination();
+      this.scrollToTop();
+    }
+  }
+
+  changeItemsPerPage(newSize: number): void {
+    this.itemsPerPage = newSize;
+    this.currentPage = 1; 
+    this.updatePagination();
+  }
+
+  getPageNumbers(): number[] {
+    const pages: number[] = [];
+    const maxVisiblePages = 5;
+    
+    let startPage = Math.max(1, this.currentPage - Math.floor(maxVisiblePages / 2));
+    let endPage = Math.min(this.totalPages, startPage + maxVisiblePages - 1);
+    
+    
+    if (endPage - startPage + 1 < maxVisiblePages) {
+      startPage = Math.max(1, endPage - maxVisiblePages + 1);
+    }
+    
+    for (let i = startPage; i <= endPage; i++) {
+      pages.push(i);
+    }
+    
+    return pages;
+  }
+
+  scrollToTop(): void {
+    
+    const element = document.querySelector('.container');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   updateQuantity(productId: number, newQuantity: number) {
@@ -76,7 +162,7 @@ export class ProductComponent implements OnInit {
     }
   }
 
-  // Add method to check if quantity exceeds stock for a specific product
+  
   isQuantityExceedingStock(product: any): boolean {
     const quantity = this.quantities[product.id] || 1;
     return quantity > (product.stock || 0);
@@ -86,8 +172,21 @@ export class ProductComponent implements OnInit {
     const quantity = this.quantities[product.id] || 1;
     if (!this.isQuantityExceedingStock(product)) {
       this.cartService.addToCart(product, quantity);
-      // Reset quantity to 1 after adding to cart
+      
       this.quantities[product.id] = 1;
     }
+  }
+
+  
+  get startItem(): number {
+    return (this.currentPage - 1) * this.itemsPerPage + 1;
+  }
+
+  get endItem(): number {
+    return Math.min(this.currentPage * this.itemsPerPage, this.filteredProducts.length);
+  }
+
+  get totalItems(): number {
+    return this.filteredProducts.length;
   }
 }
