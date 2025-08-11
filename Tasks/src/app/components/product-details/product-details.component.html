@@ -1,4 +1,4 @@
-<div class="container" *ngIf="product">
+<div class="container mb-5" *ngIf="product">
   <div class="row g-4">
     <!-- Product Image -->
     <div class="col-md-6">
@@ -79,7 +79,9 @@
 
         <!-- Description -->
         <div class="description-section mb-4">
-          <p class="product-description text-muted lh-base">
+          <p
+            class="product-description text-muted lh-base text-wrap text-break"
+          >
             {{ product.description }}
           </p>
         </div>
