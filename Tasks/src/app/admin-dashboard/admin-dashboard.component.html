@@ -5,7 +5,7 @@
   Admin Dashboard
 </h2>
 
-<div class="container mt-4">
+<div class="container my-5">
   <div class="row">
     <div class="col-12">
       <div>
@@ -106,13 +106,24 @@
 
           <div class="mb-3">
             <label for="categoryP" class="form-label">Product Category</label>
-            <input
+            <!-- <input
               type="text"
               class="form-control mb-1"
               id="categoryP"
               name="category"
               formControlName="category"
-            />
+            /> -->
+            <select
+              class="form-control mb-1"
+              id="categoryP"
+              name="category"
+              formControlName="category"
+            >
+              <option value="" disabled selected>Select a category</option>
+              <option *ngFor="let cat of allowedCategories" [value]="cat">
+                {{ cat }}
+              </option>
+            </select>
 
             <p
               class="text-danger"

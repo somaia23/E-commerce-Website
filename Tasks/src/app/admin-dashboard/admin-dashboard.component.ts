@@ -1,44 +1,71 @@
-import { Component, OnInit } from '@angular/core';
-import { ProductService } from '../service/product.service';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit } from "@angular/core";
+import { ProductService } from "../service/product.service";
+import { CommonModule } from "@angular/common";
 import {
   FormControl,
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
   Validators,
-} from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+} from "@angular/forms";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 
 @Component({
-  selector: 'app-admin-dashboard',
+  selector: "app-admin-dashboard",
   standalone: true,
   imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink],
-  templateUrl: './admin-dashboard.component.html',
-  styleUrls: ['./admin-dashboard.component.css'],
+  templateUrl: "./admin-dashboard.component.html",
+  styleUrls: ["./admin-dashboard.component.css"],
 })
 export class AdminDashboardComponent implements OnInit {
   productId: number | null = null;
   products: any[] = [];
-  successMsg: string = '';
+  successMsg: string = "";
 
   myForm = new FormGroup({
-    title: new FormControl('', [Validators.required, Validators.minLength(3)]),
-    description: new FormControl('', [
+    title: new FormControl("", [Validators.required, Validators.minLength(3)]),
+    description: new FormControl("", [
       Validators.required,
       Validators.minLength(5),
     ]),
-    price: new FormControl('', [Validators.required, Validators.min(1)]),
-    category: new FormControl('', [
+    price: new FormControl("", [Validators.required, Validators.min(1)]),
+    category: new FormControl("", [
       Validators.required,
       Validators.minLength(3),
     ]),
-    stock: new FormControl('', [Validators.required, Validators.min(0)]),
-    images: new FormControl('', [
+    stock: new FormControl("", [Validators.required, Validators.min(0)]),
+    images: new FormControl("", [
       Validators.required,
       Validators.pattern(/^https?:\/\/.+/),
     ]),
   });
+
+  allowedCategories = [
+    "Beauty",
+    "Fragrances",
+    "Furniture",
+    "Groceries",
+    "Home Decoration",
+    "Kitchen Accessories",
+    "Laptops",
+    "Mens Shirts",
+    "Mens Shoes",
+    "Mens Watches",
+    "Mobile Accessories",
+    "Motorcycle",
+    "Skin Care",
+    "Smartphones",
+    "Sports Accessories",
+    "Sunglasses",
+    "Tablets",
+    "Tops",
+    "Vehicle",
+    "Womens Bags",
+    "Womens Dresses",
+    "Womens Jewellery",
+    "Womens Shoes",
+    "Womens Watches",
+  ];
 
   constructor(
     public service: ProductService,
@@ -50,7 +77,7 @@ export class AdminDashboardComponent implements OnInit {
     this.loadAllProducts();
 
     this.activatedRoute.paramMap.subscribe((params) => {
-      const idParam = params.get('id');
+      const idParam = params.get("id");
       this.productId = idParam ? +idParam : null;
 
       if (this.productId) {
@@ -87,16 +114,15 @@ export class AdminDashboardComponent implements OnInit {
     if (form.valid) {
       const formData = form.value;
       console.log("formData", formData);
-      
 
       if (this.productId) {
         this.service.updateProduct(formData, this.productId).subscribe({
           next: () => {
-            this.successMsg = 'Product updated successfully!';
-         
-            this.loadAllProducts(); 
+            this.successMsg = "Product updated successfully!";
+
+            this.loadAllProducts();
             this.myForm.reset();
-            this.productId = null; 
+            this.productId = null;
           },
           error: (err) => {
             console.log(err);
@@ -105,7 +131,7 @@ export class AdminDashboardComponent implements OnInit {
       } else {
         this.service.createProduct(formData).subscribe({
           next: (newProduct) => {
-            this.successMsg = 'Product added successfully!';
+            this.successMsg = "Product added successfully!";
             this.loadAllProducts();
             this.myForm.reset();
           },
@@ -134,27 +160,27 @@ export class AdminDashboardComponent implements OnInit {
   }
 
   get getName() {
-    return this.myForm.get('title')!;
+    return this.myForm.get("title")!;
   }
 
   get getDescription() {
-    return this.myForm.get('description')!;
+    return this.myForm.get("description")!;
   }
 
   get getPrice() {
-    return this.myForm.get('price')!;
+    return this.myForm.get("price")!;
   }
 
   get getCategory() {
-    return this.myForm.get('category')!;
+    return this.myForm.get("category")!;
   }
 
   get getQuantity() {
-    return this.myForm.get('stock')!;
+    return this.myForm.get("stock")!;
   }
 
   get getImage() {
-    return this.myForm.get('images')!;
+    return this.myForm.get("images")!;
   }
 
   get isEditMode(): boolean {

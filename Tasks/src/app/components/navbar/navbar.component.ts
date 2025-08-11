@@ -42,15 +42,6 @@ export class NavbarComponent {
     }
   }
 
-  // scrollToSection(id: string) {
-  //   const el = document.getElementById(id);
-  //   if (el) {
-  //     const yOffset = -80; // adjust this to your navbar height (in px)
-  //     const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-  //     window.scrollTo({ top: y, behavior: "smooth" });
-  //   }
-  // }
-
   scrollToSection(id: string) {
     if (this.router.url !== "/home") {
       // Navigate to home page first, then scroll
