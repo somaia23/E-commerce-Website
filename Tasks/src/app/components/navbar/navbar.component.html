@@ -26,7 +26,7 @@
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <!-- Navigation links -->
       <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-4">
-        <li class="nav-item dropdown">
+        <!-- <li class="nav-item dropdown">
           <a
             class="nav-link dropdown-toggle text-dark fw-medium"
             href="#"
@@ -41,7 +41,37 @@
             <li><a class="dropdown-item" href="#">Women</a></li>
             <li><a class="dropdown-item" href="#">Kids</a></li>
           </ul>
+        </li> -->
+
+        <!-- <li class="nav-item">
+          <a class="nav-link text-dark fw-medium" href="#new-arrivals">
+            New Arrivals
+          </a>
+        </li> -->
+
+        <li class="nav-item">
+          <a
+            class="nav-link text-dark fw-medium"
+            href="javascript:void(0)"
+            (click)="scrollToSection('new-arrivals')"
+          >
+            New Arrivals
+          </a>
         </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link text-dark fw-medium"
+            href="javascript:void(0)"
+            (click)="scrollToSection('top-selling')"
+          >
+            Top Selling
+          </a>
+        </li>
+
+        <!-- <li class="nav-item">
+          <a class="nav-link text-dark fw-medium" href="#"> Brands </a>
+        </li> -->
 
         <li class="nav-item">
           <a
@@ -52,43 +82,28 @@
             Products
           </a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link text-dark fw-medium" href="#new-arrivals">
-            New Arrivals
-          </a>
-        </li>
 
-        <li class="nav-item">
-          <a class="nav-link text-dark fw-medium" href="#"> Brands </a>
-        </li>
-
-        <!-- Admin link (conditional) -->
-        <li *ngIf="isAdmin" class="nav-item">
-          <a
-            class="nav-link text-dark fw-medium"
-            [routerLink]="['/admin']"
-            [routerLinkActive]="['active']"
-          >
-            Admin
-          </a>
-        </li>
-      </ul>
-
-      <!-- Search bar and icons -->
-      <div class="d-flex align-items-center">
         <!-- Search form -->
-        <form class="d-flex" role="search" (submit)="onSearchSubmit($event)">
+        <form
+          class="d-flex flex-grow-1"
+          role="search"
+          (submit)="onSearchSubmit($event)"
+        >
           <input
-            class="form-control me-2"
+            class="form-control ms-5"
             type="search"
-            placeholder="Search by name or category"
+            placeholder="Search by product name or category"
             aria-label="Search"
             [(ngModel)]="searchTerm"
             name="searchTerm"
             (input)="onSearchChange()"
+            style="width: 500px"
           />
         </form>
+      </ul>
 
+      <!-- Search bar and icons -->
+      <div class="d-flex align-items-center">
         <!-- Cart Icon -->
         <div class="cart-icon mx-4">
           <a
@@ -107,12 +122,25 @@
         </div>
 
         <!-- Action icons -->
-        <div class="d-flex align-items-center">
+        <div class="d-flex align-items-center" *ngIf="isAdmin" class="nav-item">
           <!-- User account -->
-          <a href="#" class="text-dark">
+          <!-- <a href="#" class="text-dark">
+            <i class="fas fa-user fs-5"></i>
+          </a> -->
+
+          <a
+            class="nav-link text-dark fw-medium"
+            [routerLink]="['/admin']"
+            [routerLinkActive]="['active']"
+          >
             <i class="fas fa-user fs-5"></i>
           </a>
         </div>
+
+        <!-- Admin link (conditional) -->
+        <!-- <li *ngIf="isAdmin" class="nav-item">
+          
+        </li> -->
       </div>
     </div>
   </div>
