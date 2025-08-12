@@ -67,14 +67,14 @@
           (submit)="onSearchSubmit($event)"
         >
           <input
-            class="form-control ms-5"
+            class="form-control ms-0 ms-lg-5"
             type="search"
             placeholder="Search by product name or category"
             aria-label="Search"
             [(ngModel)]="searchTerm"
             name="searchTerm"
             (input)="onSearchChange()"
-            style="width: 500px"
+            style="width: 380px"
           />
         </form>
       </ul>

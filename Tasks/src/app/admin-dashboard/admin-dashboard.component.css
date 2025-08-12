@@ -3,10 +3,17 @@
   width: 100%;
 }
 
-.equal-table th,
+/* .equal-table th,
 .equal-table td {
   width: calc(100% / 8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+} */
+
+.equal-table th,
+.equal-table td {
+  width: calc(100% / 8);
+  white-space: normal;
+  word-wrap: break-word;
 }
