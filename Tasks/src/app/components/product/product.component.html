@@ -1,11 +1,14 @@
 <div class="container mb-5" style="margin-top: 150px">
   <!-- Pagination Controls Top -->
-  <div class="d-flex justify-content-between align-items-center mb-4" *ngIf="totalItems > 0">
+  <div
+    class="d-flex justify-content-between align-items-center mb-4"
+    *ngIf="totalItems > 0"
+  >
     <div class="d-flex align-items-center">
       <label class="me-2 fw-semibold">Show:</label>
-      <select 
-        class="form-select form-select-sm" 
-        style="width: auto;"
+      <select
+        class="form-select form-select-sm"
+        style="width: auto"
         [value]="itemsPerPage"
         (change)="changeItemsPerPage(+$any($event).target.value)"
       >
@@ -18,8 +21,56 @@
       <span class="ms-2 text-muted">products per page</span>
     </div>
 
+    <!-- Category Filter -->
+    <div class="d-flex align-items-center">
+      <label class="me-2 fw-semibold">Category:</label>
+      <select
+        class="form-select form-select-sm"
+        style="width: auto; min-width: 150px"
+        [value]="selectedCategory"
+        (change)="onCategoryChange($any($event).target.value)"
+      >
+        <option value="">All Categories</option>
+        <option *ngFor="let category of availableCategories" [value]="category">
+          {{ category }}
+        </option>
+      </select>
+
+      <!-- Clear Filters Button -->
+      <button
+        *ngIf="selectedCategory || currentSearchTerm"
+        class="btn btn-outline-secondary btn-sm ms-2"
+        (click)="clearFilters()"
+        title="Clear all filters"
+      >
+        <i class="fas fa-times"></i> Clear
+      </button>
+    </div>
+
     <div class="text-muted">
       Showing {{ startItem }} to {{ endItem }} of {{ totalItems }} products
+    </div>
+  </div>
+
+  <!-- Filter Indicator -->
+  <div class="mb-3" *ngIf="selectedCategory || currentSearchTerm">
+    <div
+      class="alert alert-info d-flex align-items-center justify-content-between py-2"
+    >
+      <div>
+        <i class="fas fa-filter me-2"></i>
+        <span *ngIf="selectedCategory"
+          >Category: <strong>{{ selectedCategory }}</strong></span
+        >
+        <span *ngIf="selectedCategory && currentSearchTerm"> | </span>
+        <span *ngIf="currentSearchTerm"
+          >Search: <strong>"{{ currentSearchTerm }}"</strong></span
+        >
+        <span class="ms-2">({{ totalItems }} results)</span>
+      </div>
+      <button class="btn btn-sm btn-outline-info" (click)="clearFilters()">
+        Clear All
+      </button>
     </div>
   </div>
 
@@ -147,7 +198,7 @@
                   [class.is-invalid]="isQuantityExceedingStock(product)"
                 />
                 <button
-                  class="btn btn-sm btn-outline-secondary ms-2 "
+                  class="btn btn-sm btn-outline-secondary ms-2"
                   (click)="
                     updateQuantity(
                       product.id,
@@ -211,8 +262,8 @@
       <ul class="pagination pagination-lg">
         <!-- First page button -->
         <li class="page-item" [class.disabled]="currentPage === 1">
-          <button 
-            class="page-link" 
+          <button
+            class="page-link"
             (click)="goToPage(1)"
             [disabled]="currentPage === 1"
             aria-label="First page"
@@ -223,8 +274,8 @@
 
         <!-- Previous page button -->
         <li class="page-item" [class.disabled]="currentPage === 1">
-          <button 
-            class="page-link" 
+          <button
+            class="page-link"
             (click)="goToPreviousPage()"
             [disabled]="currentPage === 1"
             aria-label="Previous page"
@@ -234,13 +285,13 @@
         </li>
 
         <!-- Page number buttons -->
-        <li 
-          *ngFor="let page of getPageNumbers()" 
+        <li
+          *ngFor="let page of getPageNumbers()"
           class="page-item"
           [class.active]="page === currentPage"
         >
-          <button 
-            class="page-link" 
+          <button
+            class="page-link"
             (click)="goToPage(page)"
             [attr.aria-label]="'Page ' + page"
             [attr.aria-current]="page === currentPage ? 'page' : null"
@@ -251,8 +302,8 @@
 
         <!-- Next page button -->
         <li class="page-item" [class.disabled]="currentPage === totalPages">
-          <button 
-            class="page-link" 
+          <button
+            class="page-link"
             (click)="goToNextPage()"
             [disabled]="currentPage === totalPages"
             aria-label="Next page"
@@ -263,8 +314,8 @@
 
         <!-- Last page button -->
         <li class="page-item" [class.disabled]="currentPage === totalPages">
-          <button 
-            class="page-link" 
+          <button
+            class="page-link"
             (click)="goToPage(totalPages)"
             [disabled]="currentPage === totalPages"
             aria-label="Last page"
@@ -439,6 +490,27 @@
     padding: 3rem 1rem;
   }
 
+  /* Filter Indicator */
+  .alert-info {
+    background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+    border: 1px solid #bee5eb;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.1);
+  }
+
+  .alert-info .btn-outline-info {
+    border-color: #17a2b8;
+    color: #17a2b8;
+    transition: all 0.3s ease;
+  }
+
+  .alert-info .btn-outline-info:hover {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+    color: white;
+    transform: translateY(-1px);
+  }
+
   /* Pagination Enhancements */
   .pagination-lg .page-link {
     padding: 0.75rem 1rem;
@@ -490,6 +562,19 @@
     .d-flex.justify-content-between.align-items-center.mb-4 {
       flex-direction: column;
       gap: 1rem;
+      align-items: stretch !important;
+    }
+
+    /* Make category filter full width on mobile */
+    .d-flex.justify-content-between.align-items-center.mb-4
+      .d-flex.align-items-center {
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    /* Adjust category dropdown width on mobile */
+    .d-flex.justify-content-between.align-items-center.mb-4 select {
+      min-width: 120px;
     }
   }
 
